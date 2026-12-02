@@ -1,0 +1,37 @@
+name: Build ESP32 HiFi Firmware
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ESP-IDF tools
+        shell: pwsh
+        run: |
+          .\esp-idf\install.ps1 esp32
+
+      - name: Build firmware
+        shell: pwsh
+        run: |
+          .\tools\build_pure_sink.ps1
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: ESP32-HiFi-Firmware
+          path: native_bt/pure_sink/build/pure_sink.bin
+          if-no-files-found: error
