@@ -3,15 +3,12 @@ name: Build ESP32 HiFi Firmware
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   build:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -21,22 +18,17 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install ESP-IDF tools
+      - name: Install ESP-IDF
         shell: pwsh
-        run: |
-          .\esp-idf\install.ps1 esp32
+        run: .\esp-idf\install.ps1 esp32
 
       - name: Build firmware
         shell: pwsh
-        run: |
-          .\tools\build_pure_sink.ps1
+        run: .\tools\build_pure_sink.ps1
 
-      - name: Upload firmware files
+      - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: ESP32-HiFi-Firmware
-          path: |
-            native_bt/pure_sink/build/pure_sink.bin
-            native_bt/pure_sink/build/bootloader/bootloader.bin
-            native_bt/pure_sink/build/partition_table/partition-table.bin
+          path: native_bt/pure_sink/build/
           if-no-files-found: error
