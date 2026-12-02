@@ -6,9 +6,8 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -18,18 +17,17 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install ESP-IDF
+      - name: Install ESP-IDF tools
         shell: pwsh
         run: .\esp-idf\install.ps1 esp32
 
       - name: Build firmware
         shell: pwsh
         run: .\tools\build_pure_sink.ps1
-        
+
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: ESP32-HiFi-Firmware
           path: native_bt/pure_sink/build/
           if-no-files-found: error
-     
