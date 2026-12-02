@@ -29,9 +29,12 @@ jobs:
         run: |
           .\tools\build_pure_sink.ps1
 
-      - name: Upload firmware
+           - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: ESP32-HiFi-Firmware
-          path: native_bt/pure_sink/build/pure_sink.bin
+          path: |
+            native_bt/pure_sink/build/pure_sink.bin
+            native_bt/pure_sink/build/bootloader/bootloader.bin
+            native_bt/pure_sink/build/partition_table/partition-table.bin
           if-no-files-found: error
