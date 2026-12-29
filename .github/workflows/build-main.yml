@@ -1,0 +1,33 @@
+name: Build ESP32 Hi-Fi Main
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ESP32 toolchain
+        run: |
+          cd esp-idf
+          ./install.sh esp32
+
+      - name: Build main firmware
+        shell: bash
+        run: |
+          . ./esp-idf/export.sh
+          idf.py -C native_bt/pure_sink build
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: ESP32-MAIN-Firmware
+          path: native_bt/pure_sink/build/*.bin
+          if-no-files-found: error
