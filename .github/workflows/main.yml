@@ -14,7 +14,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ESP-IDF 6.1
+      - name: Fix Windows line endings
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dos2unix
+          find esp-idf -type f -name "*.sh" -exec dos2unix {} +
+
+      - name: Install ESP-IDF
         shell: bash
         run: |
           bash ./esp-idf/install.sh esp32
@@ -25,9 +32,10 @@ jobs:
           source ./esp-idf/export.sh
           idf.py -C native_bt/pure_sink build
 
-      - name: Upload firmware binaries
+      - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: ESP32-MAIN-Firmware
           path: native_bt/pure_sink/build/
           if-no-files-found: error
+          
