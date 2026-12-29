@@ -14,10 +14,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ESP32 toolchain
-        run: |
-          cd esp-idf
-          ./install.sh esp32
+     - name: Install ESP32 toolchain
+  run: |
+    bash esp-idf/install.sh esp32
 
       - name: Build main firmware
         shell: bash
