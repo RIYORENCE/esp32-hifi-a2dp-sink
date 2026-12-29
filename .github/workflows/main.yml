@@ -26,11 +26,11 @@ jobs:
         run: |
           bash ./esp-idf/install.sh esp32
 
-      - name: Build firmware
-        shell: bash
-        run: |
-          source ./esp-idf/export.sh
-          idf.py -C native_bt/pure_sink build
+     - name: Build firmware
+  shell: bash
+  run: |
+    source ./esp-idf/export.sh
+    python ./esp-idf/tools/idf.py -C native_bt/pure_sink build
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
