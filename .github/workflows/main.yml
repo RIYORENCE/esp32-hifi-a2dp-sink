@@ -21,17 +21,18 @@ jobs:
           sudo apt-get install -y dos2unix
           find esp-idf -type f -name "*.sh" -exec dos2unix {} +
 
-      - name: Install ESP-IDF
+            - name: Install ESP-IDF
         shell: bash
         run: |
           bash ./esp-idf/install.sh esp32
+          chmod +x ./esp-idf/tools/idf.py
 
-     - name: Build firmware
-  shell: bash
-  run: |
-    source ./esp-idf/export.sh
-    python ./esp-idf/tools/idf.py -C native_bt/pure_sink build
-
+      - name: Build firmware
+        shell: bash
+        run: |
+          source ./esp-idf/export.sh
+          python "$IDF_PATH/tools/idf.py" -C native_bt/pure_sink build
+     
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
